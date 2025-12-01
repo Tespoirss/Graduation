@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Gift</title>
+    <link rel="stylesheet" href="main.css"> <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>PRESENT FOR YOU</h1>
+        
+        <div class="gift-container">
+            <div class="gift-box" onclick="openGift('Món quà 1')">
+                <img src="gift1.gif" alt="Gift 1">
+            </div>
+            
+            <div class="gift-box" onclick="openGift('Món quà 2')">
+                <img src="gift2.gif" alt="Gift 2">
+            </div>
+            
+            <div class="gift-box" onclick="openGift('Món quà 3')">
+                <img src="gift3.jpg" alt="Gift 3">
+            </div>
+        </div>
+
+        <p class="subtitle">CLICK ANY GIFT TO OPEN</p>
+    </div>
+
+    <script>
+        function openGift(giftName) {
+            if (giftName === 'Món quà 1') {
+                window.location.href = "gift1.html"; // Chuyển sang trang thư tình
+            } else {
+                alert("Bạn đã chọn " + giftName + "! ❤️");
+                // Sau này làm tiếp gift 2, gift 3 sau
+            }
+        }
+    </script>
+</body>
+</html>

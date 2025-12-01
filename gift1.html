@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memory</title>
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Thêm hiệu ứng xoay tròn cho ảnh khi nhạc chạy */
+        .rotating {
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gift-page-container">
+        
+        <div class="music-card">
+            <div class="album-cover">
+                <img src="HA.jpg" alt="Our Memory" id="disk"> 
+            </div>
+            
+            <div class="song-info">
+                <h2>Unforgettable Song</h2>
+                <p>Happy Graduation</p> 
+            </div>
+
+            <audio id="audio" src="music.mp3"></audio>
+
+            <div class="progress-container">
+                <span id="currTime">0:00</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+                <span id="totalTime">0:00</span>
+            </div>
+
+            <div class="controls">
+                <i class="fas fa-backward"></i>
+                <div class="play-btn" onclick="togglePlay()">
+                    <i class="fas fa-play" id="playIcon"></i>
+                </div>
+                <i class="fas fa-forward"></i>
+            </div>
+        </div>
+
+        <div class="letter-content">
+            <h3>Chúc mừng chị tốt nghiệp</h3>
+            <p>
+               
+            </p>
+            <p>
+               
+            </p>
+            <p>
+               
+            </p>
+        </div>
+
+    </div>
+
+    <a href="chooseGift.html" class="back-btn">← Back</a>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const playIcon = document.getElementById('playIcon');
+        const disk = document.getElementById('disk');
+        const progress = document.getElementById('progress');
+        const currTime = document.getElementById('currTime');
+        const totalTime = document.getElementById('totalTime');
+
+        // Hàm bật/tắt nhạc
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playIcon.classList.remove('fa-play'); // Đổi icon Play
+                playIcon.classList.add('fa-pause');   // Thành icon Pause
+            } else {
+                audio.pause();
+                playIcon.classList.add('fa-play');
+                playIcon.classList.remove('fa-pause');
+            }
+        }
+
+        // Cập nhật thanh thời gian khi nhạc chạy
+        audio.ontimeupdate = function() {
+            if (audio.duration) {
+                // Tính phần trăm nhạc đã chạy
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progress.style.width = percent + '%';
+
+                // Cập nhật số phút:giây hiện tại
+                currTime.innerText = formatTime(audio.currentTime);
+            }
+        };
+
+        // Khi nhạc tải xong thì hiện tổng thời gian
+        audio.onloadedmetadata = function() {
+            totalTime.innerText = formatTime(audio.duration);
+        };
+
+        // Hàm định dạng số giây thành phút:giây
+        function formatTime(seconds) {
+            let min = Math.floor(seconds / 60);
+            let sec = Math.floor(seconds % 60);
+            if (sec < 10) sec = '0' + sec;
+            return min + ':' + sec;
+        }
+    </script>
+</body>
+</html>

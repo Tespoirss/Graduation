@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accept The Gift</title>
+    <link rel="stylesheet" href="main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Em có quà mừng chị Huỳnh Anh tốt nghiệp nè, mời chị nhận</h1>
+        
+        <div class="image-area">
+            <img src="catpunch.jpg" alt="Cat holding heart">
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-yes">Okayyyyy</button>
+            <button class="btn btn-no">Hông</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.querySelector('.btn-no');
+        const yesBtn = document.querySelector('.btn-yes');
+
+        // Biến này để kiểm tra xem đã tạo "cái bóng" giữ chỗ chưa
+        let hasPlaceholder = false;
+
+        const moveButton = () => {
+            // 1. Tạo khoảng trống giữ chỗ (Chỉ làm 1 lần duy nhất khi chạm lần đầu)
+            if (!hasPlaceholder) {
+                // Lấy kích thước thật của nút NO hiện tại
+                const rect = noBtn.getBoundingClientRect();
+                
+                // Tạo một cái hộp rỗng (div)
+                const placeholder = document.createElement('div');
+                placeholder.style.width = rect.width + 'px';
+                placeholder.style.height = rect.height + 'px';
+                
+                // Chèn cái hộp rỗng này vào ngay chỗ nút NO đang đứng
+                noBtn.parentNode.insertBefore(placeholder, noBtn);
+                
+                // Đánh dấu là đã tạo xong để lần sau không tạo nữa
+                hasPlaceholder = true;
+                
+                // Bây giờ mới cho nút NO chuyển sang chế độ "tự do"
+                noBtn.style.position = 'absolute';
+            }
+
+            // 2. Tính toán vị trí ngẫu nhiên (như cũ)
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const randomX = Math.floor(Math.random() * (windowWidth - 100)); 
+            const randomY = Math.floor(Math.random() * (windowHeight - 50));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            // Chuyển sang trang chọn quà
+            window.location.href = "chooseGift.html";
+        });
+    </script>
+    </body>
+</html>
