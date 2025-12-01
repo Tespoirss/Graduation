@@ -6,13 +6,17 @@
 }
 
 body {
-    /* Màu nền xanh nhạt giống ảnh */
-    background-color: #eef4f8;
+    /* Dải màu chuyển từ tím nhạt sang hồng phấn */
+    background-image: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+    
+    /* Các thuộc tính cũ giữ nguyên */
     font-family: 'Nunito', sans-serif;
-    height: 100vh; /* Chiều cao full màn hình */
+    height: 100vh;
     display: flex;
-    justify-content: center; /* Căn giữa ngang */
-    align-items: center;     /* Căn giữa dọc */
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat; /* Đảm bảo nền không bị lặp lại */
+    background-attachment: fixed; /* Giữ nền cố định khi cuộn */
 }
 
 .container {
